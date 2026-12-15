@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.image.*?>
 <BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="960" prefHeight="600"
+            fx:controller="org.example.controlador.PrincipalController"
             stylesheets="@../estilos/estilos.css">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="24" styleClass="cabecera">
@@ -14,4 +16,16 @@
             <Label text="Daniel García Gil"/>
         </HBox>
     </top>
+    <center>
+        <TableView fx:id="tablaMascotas">
+            <BorderPane.margin>
+                <Insets top="20" right="22" bottom="20" left="22"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colNombre" text="Nombre"/>
+                <TableColumn fx:id="colEspecie" text="Especie"/>
+                <TableColumn fx:id="colDueno" text="Dueño"/>
+            </columns>
+        </TableView>
+    </center>
 </BorderPane>

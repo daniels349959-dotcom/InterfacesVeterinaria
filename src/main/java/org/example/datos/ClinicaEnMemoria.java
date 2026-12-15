@@ -1,0 +1,48 @@
+package org.example.datos;
+
+import java.time.LocalDate;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import org.example.modelo.Mascota;
+import org.example.modelo.Visita;
+
+public class ClinicaEnMemoria {
+    private final ObservableList<Mascota> mascotas = FXCollections.observableArrayList();
+    private int siguienteIdMascota = 1;
+    private int siguienteIdVisita = 1;
+
+    public ClinicaEnMemoria() {
+        Mascota luna = registrarMascota("Luna", "Perro", LocalDate.of(2025, 3, 26), "Daniel García", "600000001");
+        Mascota rocky = registrarMascota("Rocky", "Perro", LocalDate.of(2020, 7, 9), "Eva Martín", "600000002");
+        Mascota simba = registrarMascota("Simba", "Gato", LocalDate.of(2022, 4, 5), "Luis Pérez", "600000003");
+        registrarMascota("Nala", "Gato", LocalDate.of(2023, 9, 17), "Marta Ruiz", "600000004");
+        registrarMascota("Tambor", "Conejo", LocalDate.of(2024, 1, 21), "Ana López", "600000005");
+        registrarMascota("Copito", "Conejo", LocalDate.of(2025, 6, 8), "Pablo Gil", "600000006");
+
+        agregarVisita(luna, LocalDate.of(2026, 11, 14), "Revisión", 35);
+        agregarVisita(rocky, LocalDate.of(2026, 5, 3), "Vacunación", 25);
+        agregarVisita(rocky, LocalDate.of(2026, 10, 8), "Consulta", 40);
+        agregarVisita(simba, LocalDate.of(2026, 9, 12), "Desparasitación", 20.50);
+    }
+
+    public ObservableList<Mascota> obtenerMascotas() {
+        return mascotas;
+    }
+
+    private Mascota registrarMascota(String nombre, String especie, LocalDate nacimiento,
+                                 String dueno, String telefono) {
+        Mascota mascota = new Mascota(siguienteIdMascota, nombre.trim(), especie, nacimiento,
+                dueno.trim(), telefono);
+        siguienteIdMascota++;
+        mascotas.add(mascota);
+        return mascota;
+    }
+
+    private void agregarVisita(Mascota mascota, LocalDate fecha, String motivo, double importe) {
+        Visita visita = new Visita(siguienteIdVisita, fecha, motivo, importe);
+        siguienteIdVisita++;
+        mascota.getVisitas().add(visita);
+    }
+
+}
