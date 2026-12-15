@@ -25,6 +25,8 @@
                 <TextField fx:id="buscarNombre" promptText="Buscar por nombre" prefWidth="290"/>
                 <Label text="Especie"/>
                 <ComboBox fx:id="filtroEspecie" accessibleText="Especie" prefWidth="165"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="botonNueva" text="Nueva mascota" onAction="#nuevaMascota" styleClass="destacado"/>
             </HBox>
             <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">
                 <placeholder><Label text="No hay mascotas que coincidan con la búsqueda."/></placeholder>

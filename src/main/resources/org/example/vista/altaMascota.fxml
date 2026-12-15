@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="840" prefHeight="550"
+            fx:controller="org.example.controlador.AltaMascotaController"
+            stylesheets="@../estilos/estilos.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="cabecera">
+            <ImageView fitHeight="60" preserveRatio="true">
+                <image><Image url="@../imagenes/logo.png"/></image>
+            </ImageView>
+            <Label text="Alta de mascota" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Daniel García Gil"/>
+        </HBox>
+    </top>
+    <center>
+        <GridPane hgap="24" vgap="18" alignment="CENTER_LEFT">
+            <padding><Insets left="32" right="32"/></padding>
+            <Label text="Nombre *"/>
+            <TextField fx:id="nombre" prefWidth="380" GridPane.columnIndex="1"/>
+            <Label text="Especie *" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="especie" promptText="Seleccionar" prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Fecha de nacimiento" GridPane.rowIndex="2"/>
+            <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <DatePicker fx:id="nacimiento" editable="false" prefWidth="240"/>
+                <Button text="Limpiar" styleClass="secundario" onAction="#limpiarFecha"/>
+            </HBox>
+            <Label text="Dueño *" GridPane.rowIndex="3"/>
+            <TextField fx:id="dueno" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Teléfono" GridPane.rowIndex="4"/>
+            <TextField fx:id="telefono" promptText="Solo números" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="resumen">
+            <Label text="* Campos obligatorios"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="cancelar" text="Cancelar" cancelButton="true" styleClass="secundario" onAction="#cerrar"/>
+            <Button fx:id="guardar" text="Guardar mascota" defaultButton="true" onAction="#guardar"/>
+        </HBox>
+    </bottom>
+</BorderPane>

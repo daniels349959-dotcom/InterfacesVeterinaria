@@ -40,8 +40,17 @@ public class ClinicaEnMemoria {
         return resultado;
     }
 
-    private Mascota registrarMascota(String nombre, String especie, LocalDate nacimiento,
+    public Mascota registrarMascota(String nombre, String especie, LocalDate nacimiento,
                                  String dueno, String telefono) {
+        if (nombre.isBlank() || especie == null || especie.isBlank() || dueno.isBlank()) {
+            throw new IllegalArgumentException("Completa el nombre, la especie y el dueño.");
+        }
+        if (!soloDigitos(telefono)) {
+            throw new IllegalArgumentException("El teléfono solo admite números.");
+        }
+        if (nacimiento != null && nacimiento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser futura.");
+        }
         Mascota mascota = new Mascota(siguienteIdMascota, nombre.trim(), especie, nacimiento,
                 dueno.trim(), telefono);
         siguienteIdMascota++;
@@ -67,6 +76,16 @@ public class ClinicaEnMemoria {
         Visita visita = new Visita(siguienteIdVisita, fecha, motivo, importe);
         siguienteIdVisita++;
         mascota.getVisitas().add(visita);
+    }
+
+    public boolean soloDigitos(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            char caracter = texto.charAt(i);
+            if (caracter < '0' || caracter > '9') {
+                return false;
+            }
+        }
+        return true;
     }
 
     public double calcularTotalMascota(Mascota mascota) {

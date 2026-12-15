@@ -1,8 +1,10 @@
 package org.example.controlador;
 
+import java.io.IOException;
 import java.util.Locale;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -12,6 +14,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import org.example.modelo.Mascota;
 import org.example.datos.ClinicaEnMemoria;
 
@@ -59,6 +63,17 @@ public class PrincipalController {
                 "Total clínica: %.2f €", clinica.calcularTotalClinica()));
     }
 
+    private void mostrarVentana(Scene escena, String titulo) {
+        Stage principal = (Stage) tablaMascotas.getScene().getWindow();
+        Stage ventana = new Stage();
+        ventana.initOwner(principal);
+        ventana.initModality(Modality.WINDOW_MODAL);
+        ventana.setTitle("Clínica Huellas · " + titulo);
+        ventana.getIcons().addAll(principal.getIcons());
+        ventana.setScene(escena);
+        ventana.showAndWait();
+    }
+
     private Mascota obtenerSeleccion(String titulo) {
         Mascota mascota = tablaMascotas.getSelectionModel().getSelectedItem();
         if (mascota == null) {
@@ -69,6 +84,23 @@ public class PrincipalController {
             aviso.showAndWait();
         }
         return mascota;
+    }
+
+    @FXML
+    private void nuevaMascota() throws IOException {
+        FXMLLoader cargador = new FXMLLoader(getClass().getResource("/org/example/vista/altaMascota.fxml"));
+        Scene escena = new Scene(cargador.load());
+        AltaMascotaController controlador = cargador.getController();
+        controlador.setClinica(clinica);
+
+        mostrarVentana(escena, "Alta de mascota");
+
+        if (controlador.isGuardada()) {
+            buscarNombre.clear();
+            filtroEspecie.setValue("Todas");
+            actualizarTabla();
+            actualizarResumen();
+        }
     }
 
     @FXML
