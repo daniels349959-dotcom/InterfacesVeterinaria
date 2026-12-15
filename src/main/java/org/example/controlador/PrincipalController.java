@@ -2,8 +2,10 @@ package org.example.controlador;
 
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.modelo.Mascota;
 import org.example.datos.ClinicaEnMemoria;
@@ -14,12 +16,16 @@ public class PrincipalController {
     @FXML private TableColumn<Mascota, String> colEspecie;
     @FXML private TableColumn<Mascota, String> colDueno;
 
+    @FXML private TextField buscarNombre;
+    @FXML private ComboBox<String> filtroEspecie;
 
 
     private ClinicaEnMemoria clinica;
 
     @FXML
     private void initialize() {
+        filtroEspecie.getItems().addAll("Todas", "Perro", "Gato", "Conejo");
+        filtroEspecie.setValue("Todas");
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colEspecie.setCellValueFactory(new PropertyValueFactory<>("especie"));
         colDueno.setCellValueFactory(new PropertyValueFactory<>("nombreDueno"));
@@ -28,11 +34,13 @@ public class PrincipalController {
 
     public void setClinica(ClinicaEnMemoria clinica) {
         this.clinica = clinica;
+        buscarNombre.textProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
+        filtroEspecie.valueProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
         actualizarTabla();
     }
 
     private void actualizarTabla() {
-        tablaMascotas.setItems(clinica.obtenerMascotas());
+        tablaMascotas.setItems(clinica.buscarMascotas(buscarNombre.getText(), filtroEspecie.getValue()));
         tablaMascotas.sort();
     }
 }

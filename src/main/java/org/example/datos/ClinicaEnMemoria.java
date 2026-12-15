@@ -26,8 +26,18 @@ public class ClinicaEnMemoria {
         agregarVisita(simba, LocalDate.of(2026, 9, 12), "Desparasitación", 20.50);
     }
 
-    public ObservableList<Mascota> obtenerMascotas() {
-        return mascotas;
+    public ObservableList<Mascota> buscarMascotas(String nombre, String especie) {
+        ObservableList<Mascota> resultado = FXCollections.observableArrayList();
+        String texto = nombre.trim().toLowerCase();
+
+        for (Mascota mascota : mascotas) {
+            boolean coincideNombre = mascota.getNombre().toLowerCase().contains(texto);
+            boolean coincideEspecie = "Todas".equals(especie) || mascota.getEspecie().equals(especie);
+            if (coincideNombre && coincideEspecie) {
+                resultado.add(mascota);
+            }
+        }
+        return resultado;
     }
 
     private Mascota registrarMascota(String nombre, String especie, LocalDate nacimiento,
