@@ -37,6 +37,7 @@
                 </columns>
             </TableView>
             <HBox spacing="16">
+                <Button fx:id="botonFicha" text="Abrir ficha" onAction="#abrirFicha"/>
                 <Button fx:id="botonBaja" text="Dar de baja" onAction="#darDeBaja" styleClass="secundario"/>
             </HBox>
         </VBox>

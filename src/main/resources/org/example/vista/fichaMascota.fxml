@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="960" prefHeight="690"
+            fx:controller="org.example.controlador.FichaMascotaController"
+            stylesheets="@../estilos/estilos.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="cabecera">
+            <ImageView fitHeight="60" preserveRatio="true">
+                <image><Image url="@../imagenes/logo.png"/></image>
+            </ImageView>
+            <Label text="Ficha de mascota" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Daniel García Gil"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="16">
+            <padding><Insets top="20" right="22" bottom="20" left="22"/></padding>
+            <Label fx:id="nombreEspecie" styleClass="subtitulo" wrapText="true"/>
+            <FlowPane hgap="28" vgap="10">
+                <Label fx:id="nacimiento"/>
+                <Label fx:id="dueno"/>
+                <Label fx:id="telefono"/>
+                <Label fx:id="identificador"/>
+                <Label fx:id="ultimaVisita"/>
+            </FlowPane>
+            <Label text="Historial de visitas" styleClass="subtitulo"/>
+            <TableView fx:id="tablaVisitas" VBox.vgrow="ALWAYS">
+                <placeholder><Label text="Sin visitas registradas"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="colFecha" sortable="false" text="Fecha" prefWidth="200"/>
+                    <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="490"/>
+                    <TableColumn fx:id="colImporte" sortable="false" text="Importe" prefWidth="180"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" styleClass="resumen">
+                <Label fx:id="totalMascota"/>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="cerrarFicha" text="Cerrar ficha" styleClass="secundario" cancelButton="true" onAction="#cerrar"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

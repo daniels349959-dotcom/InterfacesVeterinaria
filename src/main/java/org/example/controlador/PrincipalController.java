@@ -104,6 +104,21 @@ public class PrincipalController {
     }
 
     @FXML
+    private void abrirFicha() throws IOException {
+        Mascota mascota = obtenerSeleccion("Ficha de mascota");
+        if (mascota == null) {
+            return;
+        }
+
+        FXMLLoader cargador = new FXMLLoader(getClass().getResource("/org/example/vista/fichaMascota.fxml"));
+        Scene escena = new Scene(cargador.load());
+        FichaMascotaController controlador = cargador.getController();
+        controlador.setDatos(clinica, mascota);
+
+        mostrarVentana(escena, mascota.getNombre());
+    }
+
+    @FXML
     private void darDeBaja() {
         Mascota mascota = obtenerSeleccion("Baja de mascota");
         if (mascota == null) {
