@@ -1,11 +1,13 @@
 package org.example.controlador;
 
+import java.util.Locale;
 
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -22,6 +24,8 @@ public class PrincipalController {
     @FXML private TextField buscarNombre;
     @FXML private ComboBox<String> filtroEspecie;
 
+    @FXML private Label resumenEspecies;
+    @FXML private Label totalClinica;
 
     private ClinicaEnMemoria clinica;
 
@@ -40,6 +44,19 @@ public class PrincipalController {
         buscarNombre.textProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
         filtroEspecie.valueProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
         actualizarTabla();
+        actualizarResumen();
+    }
+
+    private void actualizarResumen() {
+        resumenEspecies.setText("Perros: " + clinica.contarPorEspecie("Perro")
+                + " · Gatos: " + clinica.contarPorEspecie("Gato")
+                + " · Conejos: " + clinica.contarPorEspecie("Conejo"));
+        actualizarFacturacion();
+    }
+
+    private void actualizarFacturacion() {
+        totalClinica.setText(String.format(Locale.forLanguageTag("es-ES"),
+                "Total clínica: %.2f €", clinica.calcularTotalClinica()));
     }
 
     private Mascota obtenerSeleccion(String titulo) {
@@ -72,6 +89,7 @@ public class PrincipalController {
             clinica.eliminarMascota(mascota);
             tablaMascotas.getSelectionModel().clearSelection();
             actualizarTabla();
+            actualizarResumen();
         }
     }
 

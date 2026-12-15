@@ -39,4 +39,11 @@
             </HBox>
         </VBox>
     </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="resumen">
+            <Label fx:id="resumenEspecies"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="totalClinica"/>
+        </HBox>
+    </bottom>
 </BorderPane>

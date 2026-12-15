@@ -53,10 +53,35 @@ public class ClinicaEnMemoria {
         mascotas.remove(mascota);
     }
 
+    public int contarPorEspecie(String especie) {
+        int cantidad = 0;
+        for (Mascota mascota : mascotas) {
+            if (mascota.getEspecie().equals(especie)) {
+                cantidad++;
+            }
+        }
+        return cantidad;
+    }
+
     private void agregarVisita(Mascota mascota, LocalDate fecha, String motivo, double importe) {
         Visita visita = new Visita(siguienteIdVisita, fecha, motivo, importe);
         siguienteIdVisita++;
         mascota.getVisitas().add(visita);
     }
 
+    public double calcularTotalMascota(Mascota mascota) {
+        double total = 0;
+        for (Visita visita : mascota.getVisitas()) {
+            total += visita.getImporte();
+        }
+        return total;
+    }
+
+    public double calcularTotalClinica() {
+        double total = 0;
+        for (Mascota mascota : mascotas) {
+            total += calcularTotalMascota(mascota);
+        }
+        return total;
+    }
 }
