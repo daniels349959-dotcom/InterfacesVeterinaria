@@ -39,7 +39,15 @@
             <HBox alignment="CENTER_RIGHT" styleClass="resumen">
                 <Label fx:id="totalMascota"/>
             </HBox>
-            <HBox alignment="CENTER_RIGHT">
+            <Label text="Nueva visita" styleClass="subtitulo"/>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <DatePicker fx:id="fechaVisita" editable="false" promptText="Fecha" prefWidth="220"/>
+                <TextField fx:id="motivo" promptText="Motivo" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="importe" promptText="Importe (€)" prefWidth="170"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+                <Button fx:id="botonRegistrar" text="Registrar visita" onAction="#registrarVisita"/>
+                <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="cerrarFicha" text="Cerrar ficha" styleClass="secundario" cancelButton="true" onAction="#cerrar"/>
             </HBox>
         </VBox>

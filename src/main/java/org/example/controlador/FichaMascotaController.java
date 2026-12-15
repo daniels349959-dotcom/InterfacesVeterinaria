@@ -6,9 +6,12 @@ import java.util.Locale;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.modelo.Mascota;
 import org.example.modelo.Visita;
@@ -27,6 +30,9 @@ public class FichaMascotaController {
     @FXML private TableColumn<Visita, String> colMotivo;
     @FXML private TableColumn<Visita, String> colImporte;
 
+    @FXML private DatePicker fechaVisita;
+    @FXML private TextField motivo;
+    @FXML private TextField importe;
 
     private Mascota mascota;
     private ClinicaEnMemoria clinica;
@@ -55,6 +61,24 @@ public class FichaMascotaController {
         nacimiento.setText("Nacimiento: " + mostrarFecha(mascota.getFechaNacimiento(), "Sin indicar"));
         tablaVisitas.setItems(mascota.getVisitas());
         actualizarResumen();
+    }
+
+    @FXML
+    private void registrarVisita() {
+        try {
+            clinica.registrarVisita(mascota, fechaVisita.getValue(), motivo.getText(), importe.getText());
+            actualizarResumen();
+            tablaVisitas.scrollTo(tablaVisitas.getItems().size() - 1);
+            fechaVisita.setValue(null);
+            motivo.clear();
+            importe.clear();
+        } catch (IllegalArgumentException error) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.initOwner(tablaVisitas.getScene().getWindow());
+            aviso.setTitle("Nueva visita");
+            aviso.setHeaderText(error.getMessage());
+            aviso.showAndWait();
+        }
     }
 
     private void actualizarResumen() {

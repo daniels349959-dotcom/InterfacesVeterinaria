@@ -3,6 +3,7 @@ package org.example.controlador;
 import java.io.IOException;
 import java.util.Locale;
 
+import javafx.beans.InvalidationListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -115,7 +116,11 @@ public class PrincipalController {
         FichaMascotaController controlador = cargador.getController();
         controlador.setDatos(clinica, mascota);
 
+        // Mientras la ficha está abierta, una visita cambia la facturación de la clínica.
+        InvalidationListener cambioVisitas = lista -> actualizarFacturacion();
+        mascota.getVisitas().addListener(cambioVisitas);
         mostrarVentana(escena, mascota.getNombre());
+        mascota.getVisitas().removeListener(cambioVisitas);
     }
 
     @FXML

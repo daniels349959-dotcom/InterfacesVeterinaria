@@ -72,6 +72,25 @@ public class ClinicaEnMemoria {
         return cantidad;
     }
 
+    public void registrarVisita(Mascota mascota, LocalDate fecha, String motivo, String textoImporte) {
+        if (fecha == null || fecha.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Selecciona la fecha de hoy o una anterior.");
+        }
+        LocalDate nacimiento = mascota.getFechaNacimiento();
+        if (nacimiento != null && fecha.isBefore(nacimiento)) {
+            throw new IllegalArgumentException("La visita no puede ser anterior al nacimiento.");
+        }
+        if (motivo.isBlank()) {
+            throw new IllegalArgumentException("Escribe el motivo de la visita.");
+        }
+
+        double importe = convertirImporte(textoImporte);
+        if (!Double.isFinite(calcularTotalClinica() + importe)) {
+            throw new IllegalArgumentException("El importe supera el límite de facturación.");
+        }
+        agregarVisita(mascota, fecha, motivo.trim(), importe);
+    }
+
     private void agregarVisita(Mascota mascota, LocalDate fecha, String motivo, double importe) {
         Visita visita = new Visita(siguienteIdVisita, fecha, motivo, importe);
         siguienteIdVisita++;
@@ -86,6 +105,29 @@ public class ClinicaEnMemoria {
             }
         }
         return true;
+    }
+
+    private double convertirImporte(String textoImporte) {
+        String texto = textoImporte.trim().replace(',', '.');
+        if (texto.isEmpty()) {
+            throw new IllegalArgumentException("Escribe el importe de la visita.");
+        }
+        int punto = texto.indexOf('.');
+        if (punto >= 0) {
+            int decimales = texto.length() - punto - 1;
+            if (punto == 0 || decimales < 1 || decimales > 2 || punto != texto.lastIndexOf('.')) {
+                throw new IllegalArgumentException("Utiliza un importe como 35 o 35,50.");
+            }
+        }
+        if (!soloDigitos(texto.replace(".", ""))) {
+            throw new IllegalArgumentException("Introduce un importe no negativo, sin letras ni símbolos.");
+        }
+
+        double importe = Double.parseDouble(texto);
+        if (!Double.isFinite(importe)) {
+            throw new IllegalArgumentException("El importe es demasiado grande.");
+        }
+        return importe;
     }
 
     public double calcularTotalMascota(Mascota mascota) {
