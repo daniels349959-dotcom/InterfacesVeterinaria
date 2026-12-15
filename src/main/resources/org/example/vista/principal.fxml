@@ -1,3 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.BorderPane?>
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="960" prefHeight="600"/>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="960" prefHeight="600"
+            stylesheets="@../estilos/estilos.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="cabecera">
+            <ImageView fitHeight="60" preserveRatio="true">
+                <image><Image url="@../imagenes/logo.png"/></image>
+            </ImageView>
+            <Label text="Ventana principal" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Daniel García Gil"/>
+        </HBox>
+    </top>
+</BorderPane>

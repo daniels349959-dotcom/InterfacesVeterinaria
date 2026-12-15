@@ -3,6 +3,7 @@ package org.example;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import java.io.IOException;
 
@@ -12,6 +13,7 @@ public class Main extends Application {
         FXMLLoader cargador = new FXMLLoader(Main.class.getResource("vista/principal.fxml"));
         ventana.setScene(new Scene(cargador.load()));
         ventana.setTitle("Clínica Huellas");
+        ventana.getIcons().add(new Image(Main.class.getResourceAsStream("imagenes/icono.png")));
         ventana.show();
     }
 
