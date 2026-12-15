@@ -37,6 +37,8 @@
                 </columns>
             </TableView>
             <HBox alignment="CENTER_RIGHT" styleClass="resumen">
+                <Label fx:id="numeroVisitas"/>
+                <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="totalMascota"/>
             </HBox>
             <Label text="Nueva visita" styleClass="subtitulo"/>

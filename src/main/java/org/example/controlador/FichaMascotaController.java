@@ -24,6 +24,7 @@ public class FichaMascotaController {
     @FXML private Label telefono;
     @FXML private Label identificador;
     @FXML private Label ultimaVisita;
+    @FXML private Label numeroVisitas;
     @FXML private Label totalMascota;
     @FXML private TableView<Visita> tablaVisitas;
     @FXML private TableColumn<Visita, String> colFecha;
@@ -83,6 +84,7 @@ public class FichaMascotaController {
 
     private void actualizarResumen() {
         ultimaVisita.setText("Última visita: " + mostrarFecha(mascota.getUltimaVisita(), "Sin visitas"));
+        numeroVisitas.setText("Visitas: " + mascota.getVisitas().size());
         totalMascota.setText("Total mascota: " + euros(clinica.calcularTotalMascota(mascota)));
     }
 
