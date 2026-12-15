@@ -2,6 +2,9 @@ package org.example.controlador;
 
 
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -37,6 +40,39 @@ public class PrincipalController {
         buscarNombre.textProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
         filtroEspecie.valueProperty().addListener((propiedad, anterior, nuevo) -> actualizarTabla());
         actualizarTabla();
+    }
+
+    private Mascota obtenerSeleccion(String titulo) {
+        Mascota mascota = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (mascota == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.initOwner(tablaMascotas.getScene().getWindow());
+            aviso.setTitle(titulo);
+            aviso.setHeaderText("Selecciona una mascota de la tabla.");
+            aviso.showAndWait();
+        }
+        return mascota;
+    }
+
+    @FXML
+    private void darDeBaja() {
+        Mascota mascota = obtenerSeleccion("Baja de mascota");
+        if (mascota == null) {
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.initOwner(tablaMascotas.getScene().getWindow());
+        confirmacion.setTitle("Baja de mascota");
+        confirmacion.setHeaderText("¿Dar de baja a " + mascota.getNombre() + "?");
+        confirmacion.setContentText("También se eliminará su historial de visitas.");
+
+        confirmacion.showAndWait();
+        if (confirmacion.getResult() == ButtonType.OK) {
+            clinica.eliminarMascota(mascota);
+            tablaMascotas.getSelectionModel().clearSelection();
+            actualizarTabla();
+        }
     }
 
     private void actualizarTabla() {

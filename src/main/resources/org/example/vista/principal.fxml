@@ -34,6 +34,9 @@
                     <TableColumn fx:id="colDueno" text="Dueño"/>
                 </columns>
             </TableView>
+            <HBox spacing="16">
+                <Button fx:id="botonBaja" text="Dar de baja" onAction="#darDeBaja" styleClass="secundario"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

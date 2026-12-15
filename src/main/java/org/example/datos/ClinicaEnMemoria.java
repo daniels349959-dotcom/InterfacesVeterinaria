@@ -49,6 +49,10 @@ public class ClinicaEnMemoria {
         return mascota;
     }
 
+    public void eliminarMascota(Mascota mascota) {
+        mascotas.remove(mascota);
+    }
+
     private void agregarVisita(Mascota mascota, LocalDate fecha, String motivo, double importe) {
         Visita visita = new Visita(siguienteIdVisita, fecha, motivo, importe);
         siguienteIdVisita++;
